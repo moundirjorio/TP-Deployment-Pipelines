@@ -5,8 +5,11 @@
 Étapes : Markdown -> HTML (feuille de style d'impression A4) -> PDF via le navigateur
 Chromium/Edge en mode headless (--print-to-pdf). Dépendance Python : `markdown`.
 """
+import re
 import shutil
 import subprocess
+import tempfile
+import time
 import sys
 from pathlib import Path
 
@@ -62,13 +65,29 @@ def main():
     SRC.write_text(text, encoding="utf-8")   # version Markdown complète, lisible sur GitHub
     body = markdown.markdown(text,
                              extensions=["tables", "fenced_code", "attr_list", "md_in_html", "toc"])
+    # Image + légende dans un même bloc insécable (évite une légende orpheline en haut de page)
+    body = re.sub(r'<p>(<img [^>]+>)</p>\s*<p class="caption">(.*?)</p>',
+                  r'<figure>\1<figcaption>\2</figcaption></figure>', body, flags=re.S)
     HTML.write_text(f"<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'>"
                     f"<title>Rapport TP Deployment Pipelines</title><style>{CSS}</style></head>"
                     f"<body>{body}</body></html>", encoding="utf-8")
     browser = find_browser()
-    subprocess.run([browser, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
+    if PDF.exists():
+        PDF.unlink()
+    # Profil séparé : sinon un navigateur déjà ouvert intercepte la commande. Le processus lanceur
+    # peut rendre la main avant l'écriture du fichier : on attend son apparition.
+    profile = Path(tempfile.gettempdir()) / "tp_report_browser_profile"
+    subprocess.run([browser, "--headless", "--disable-gpu", "--no-pdf-header-footer",
+                    "--no-first-run", f"--user-data-dir={profile}",
                     f"--print-to-pdf={PDF}", HTML.as_uri()], check=True, timeout=180)
-    print("PDF écrit :", PDF)
+    for _ in range(120):
+        if PDF.exists() and PDF.stat().st_size > 0:
+            time.sleep(1)
+            break
+        time.sleep(0.5)
+    if not PDF.exists():
+        sys.exit("Échec : le PDF n'a pas été produit.")
+    print("PDF écrit :", PDF, f"({PDF.stat().st_size / 1e6:.1f} Mo)")
 
 
 if __name__ == "__main__":

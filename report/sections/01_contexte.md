@@ -24,7 +24,7 @@ expérimentalement l'impact de chaque chaîne sur :
 | **Format** | ONNX (graphe statique, batch fixe 10) | Graphe FX (TorchDynamo) ; variante TorchScript | ONNX (FP32 et FP16) | Graphe FX (TorchDynamo) ; variante TorchScript |
 | **Middle level** | OpenVINO Runtime : transformations de graphe, fusion, choix des layouts | TorchInductor : *freezing*, fusion, génération de code C++/OpenMP | TensorRT : fusion de couches, auto-tuning des tactiques, FP16 | TorchInductor `max-autotune` : fusion, kernels Triton auto-tunés, CUDA Graphs |
 | **Bas niveau** | Primitives oneDNN (JIT AVX2/AVX-512) | Code C++ vectorisé généré + convolutions oneDNN | CUDA + kernels cuDNN/cuBLAS/TensorRT (Tensor Cores en FP16) | CUDA : kernels Triton générés + cuDNN/cuBLAS |
-| **Matériel** | CPU Colab | CPU Colab | GPU Colab (T4) | GPU Colab (T4) |
+| **Matériel** | CPU x86 | CPU x86 | GPU NVIDIA | GPU NVIDIA |
 | **Notebook** | `01_CPU_PyTorch_ONNX_OpenVINO` | `02_CPU_PyTorch_TorchScript_TorchCompile` | `03_GPU_PyTorch_ONNX_TensorRT` | `04_GPU_PyTorch_TorchCompile_CUDA` |
 
 **Deux familles d'approches se dégagent.**
@@ -105,7 +105,7 @@ minimum, le maximum** et le **coefficient de variation** (CV = σ / moyenne), qu
 run) donnait des runs de 0,2 à 0,4 s sur GPU. Pendant la pause entre runs, le GPU redescend en
 fréquence et n'a pas le temps de remonter : le débit mesuré en FP16 variait du simple au double (CV de
 39 %) pour une raison purement liée au protocole. Imposer au moins 3 s par run et une re-chauffe continue
-a supprimé cet artefact (CV d'environ 5 %). C'est une illustration concrète de la nécessité de répéter et de
+a supprimé cet artefact (CV ramené à 5–7 % en FP16 et 0,5 % en TensorRT FP32). C'est une illustration concrète de la nécessité de répéter et de
 contrôler les mesures.
 
 ### 4.2 Mesure de l'énergie
