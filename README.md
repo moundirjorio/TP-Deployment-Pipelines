@@ -3,13 +3,13 @@
 Comparaison expérimentale de **quatre chaînes de déploiement** d'un même modèle **ResNet-18
 pré-entraîné sur ImageNet**, appliqué à **50 images du jeu de test CIFAR-10** :
 
-| # | Plateforme | Chaîne (Haut niveau → Format → Middle level → Bas niveau → Matériel) | Notebook |
-|---|---|---|---|
-| 1 | CPU | PyTorch → **ONNX** → **OpenVINO Runtime** → oneDNN → CPU | [01_CPU_PyTorch_ONNX_OpenVINO.ipynb](notebooks/01_CPU_PyTorch_ONNX_OpenVINO.ipynb) |
-| 2 | CPU | PyTorch → **TorchScript / torch.compile (Inductor)** → kernels C++/oneDNN → CPU | [02_CPU_PyTorch_TorchScript_TorchCompile.ipynb](notebooks/02_CPU_PyTorch_TorchScript_TorchCompile.ipynb) |
-| 3 | GPU | PyTorch → **ONNX** → **TensorRT** (FP32 / FP16) → CUDA/cuDNN → GPU | [03_GPU_PyTorch_ONNX_TensorRT.ipynb](notebooks/03_GPU_PyTorch_ONNX_TensorRT.ipynb) |
-| 4 | GPU | PyTorch → **torch.compile (Inductor/Triton) / TorchScript** → CUDA → GPU | [04_GPU_PyTorch_TorchCompile_CUDA.ipynb](notebooks/04_GPU_PyTorch_TorchCompile_CUDA.ipynb) |
-| — | — | Agrégation des résultats, statistiques et graphiques | [05_Comparaison_Resultats.ipynb](notebooks/05_Comparaison_Resultats.ipynb) |
+| # | Plateforme | Chaîne (Haut niveau → Format → Middle level → Bas niveau → Matériel) | Notebook | Colab |
+|---|---|---|---|---|
+| 1 | CPU | PyTorch → **ONNX** → **OpenVINO Runtime** → oneDNN → CPU | [01_CPU_PyTorch_ONNX_OpenVINO.ipynb](notebooks/01_CPU_PyTorch_ONNX_OpenVINO.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/moundirjorio/TP-Deployment-Pipelines/blob/main/notebooks/01_CPU_PyTorch_ONNX_OpenVINO.ipynb) |
+| 2 | CPU | PyTorch → **TorchScript / torch.compile (Inductor)** → kernels C++/oneDNN → CPU | [02_CPU_PyTorch_TorchScript_TorchCompile.ipynb](notebooks/02_CPU_PyTorch_TorchScript_TorchCompile.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/moundirjorio/TP-Deployment-Pipelines/blob/main/notebooks/02_CPU_PyTorch_TorchScript_TorchCompile.ipynb) |
+| 3 | GPU | PyTorch → **ONNX** → **TensorRT** (FP32 / FP16) → CUDA/cuDNN → GPU | [03_GPU_PyTorch_ONNX_TensorRT.ipynb](notebooks/03_GPU_PyTorch_ONNX_TensorRT.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/moundirjorio/TP-Deployment-Pipelines/blob/main/notebooks/03_GPU_PyTorch_ONNX_TensorRT.ipynb) |
+| 4 | GPU | PyTorch → **torch.compile (Inductor/Triton) / TorchScript** → CUDA → GPU | [04_GPU_PyTorch_TorchCompile_CUDA.ipynb](notebooks/04_GPU_PyTorch_TorchCompile_CUDA.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/moundirjorio/TP-Deployment-Pipelines/blob/main/notebooks/04_GPU_PyTorch_TorchCompile_CUDA.ipynb) |
+| — | — | Agrégation des résultats, statistiques et graphiques | [05_Comparaison_Resultats.ipynb](notebooks/05_Comparaison_Resultats.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/moundirjorio/TP-Deployment-Pipelines/blob/main/notebooks/05_Comparaison_Resultats.ipynb) |
 
 Indicateurs mesurés pour chaque pipeline (et pour une référence **PyTorch eager** sur le même matériel) :
 débit (images/s), latence (par batch, p50/p95, par image, temps des 50 images), précision Top-1,
@@ -59,7 +59,7 @@ Chaque notebook est **autonome** : il installe ses dépendances, écrit le modul
 | 03 — ONNX → TensorRT | **GPU T4** | ~10 min |
 | 04 — torch.compile GPU | **GPU T4** | ~15 min |
 
-1. Ouvrir le notebook dans Colab (`Fichier > Importer un notebook > GitHub`, ou téléverser le fichier `.ipynb`).
+1. Ouvrir le notebook dans Colab avec le bouton **Open in Colab** du tableau ci-dessus.
 2. Choisir le runtime indiqué, puis `Exécution > Tout exécuter`.
 3. À la fin, deux fichiers sont téléchargés automatiquement : `<pipeline>.json` et `<pipeline>_logits.npz`.
    Les placer dans `results/colab/`.
