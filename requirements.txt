@@ -1,0 +1,16 @@
+# Environnement local (analyse / notebook 05 / rapport). Sur Colab, chaque notebook installe ses dépendances.
+torch
+torchvision
+numpy
+pandas
+matplotlib
+psutil
+nbformat
+markdown
+# Pipelines (installés automatiquement dans les notebooks Colab)
+onnx
+onnxscript
+openvino
+codecarbon
+nvidia-ml-py
+# tensorrt-cu12 ou tensorrt-cu13 selon la version CUDA de torch (choisi automatiquement dans le notebook 03)

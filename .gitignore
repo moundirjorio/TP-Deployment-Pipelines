@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+data/
+*.onnx
+*.engine
+emissions.csv
+report/rapport.html
+notebooks/tp_utils.py
+notebooks/compare.py
+tp_utils.py
+compare.py
+!src/tp_utils.py
+!src/compare.py
